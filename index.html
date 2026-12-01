@@ -338,5 +338,22 @@ restartBtn.addEventListener("click", resetQuiz);
 function startQuiz() {
   questionIndex = 0;
   score = 0;
+  timeLeft = 10 * 60;
+ 
+  clearInterval(timerInterval);
+  updateTimer();
+ 
   page0.classList.add("hidden");
   quizPage.classList.remove("hidden");
+  showQuestion();
+ 
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimer();
+ 
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      showResults(true);
+    }
+  }, 1000);
+}
