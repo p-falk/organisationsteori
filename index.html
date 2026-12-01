@@ -19,9 +19,9 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #39352f;
+  background: #39352f url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRacVXCKDU1g_YBhKubBneQ3cWDSfIFnJ47RHEBiB20hZ43ug_HRyynQrd6&s=10") center / cover no-repeat fixed;
   color: #2b241c;
-  font-family: 'Helvetica', 'Courier New', monospace;
+  font-family: Garamond, "Times New Roman", serif;
 }
 
 .card {
@@ -247,17 +247,17 @@ const questions = [
       "Den har funnits sedan antiken"
     ],
     answer: 1,
-    explain: "Organisationsteorin har rötter hos bland andra Max Weber kring sekelskiftet 1900. Ämnet utvecklades vidare under 1930-, 1940- och 1950-talen, bland annat genom Herbert Simons Administrative Behavior från 1947."
+    explain: "Organisationsteorin har rötter hos bland andra Weber kring sekelskiftet 1900. Ämnet som akadmisk utvecklades vidare under 1930-, 1940- och 1950-talen."
   },
   {
-    q: "Vilken av följande räknas som en av organisationsteorins grundare?",
+    q: "Vilken av följande företagsledare räknas som en av organisationsteorins förgrundsgestalter?",
     options: [
       "Frederick Taylor",
       "Peter Drucker",
       "Abraham Maslow"
     ],
     answer: 0,
-    explain: "Taylors Scientific Management från 1911 var ett tidigt systematiskt försök att studera och organisera arbete."
+    explain: "Taylors Scientific Management från 1910-talet var ett tidigt systematiskt försök att studera och organisera arbete, som sedan var inflytelserikt för utvecklandet av ämnet."
   },
   {
     q: "Vilken beskrivning ligger närmast en klassisk definition av en organisation?",
@@ -270,16 +270,6 @@ const questions = [
     explain: "Organisationer kännetecknas ofta av samordnad verksamhet och relativt tydliga gränser. De kan också ha en hierarkisk struktur."
   },
   {
-    q: "Vilka två betydelser kan ordet ”organisation” ha inom ämnet?",
-    options: [
-      "Enbart företagsstrukturer",
-      "Både ett socialt system och processen att organisera",
-      "Enbart formella myndigheter"
-    ],
-    answer: 1,
-    explain: "Ordet kan syfta både på en organisation som ett socialt system och på den pågående processen att organisera."
-  },
-  {
     q: "Vilken klassisk teoretiker beskrev byråkratin som en idealtyp?",
     options: [
       "Max Weber",
@@ -290,34 +280,54 @@ const questions = [
     explain: "Weber beskrev byråkratin som en organisationsform med bland annat regler, hierarki, skriftlig dokumentation och opersonliga relationer."
   },
   {
-    q: "Vilka studier bidrog till utvecklingen av den så kallade mänskliga relationernas skola?",
+    q: "Vilka studier bidrog till utvecklingen av den så kallade human-relations?",
     options: [
       "Hawthorne-studierna",
       "Stanfordfängelseexperimentet",
       "Framinghamstudien om hjärtsjukdomar"
     ],
     answer: 0,
-    explain: "Hawthorne-studierna genomfördes 1924–1932. De bidrog till att rikta uppmärksamheten mot sociala relationer och andra mänskliga faktorer i arbetslivet."
+    explain: "Hawthorne-studierna, genomförda av Mayo, genomfördes 1924–1932. De bidrog till att rikta uppmärksamheten mot sociala relationer och andra mänskliga faktorer i arbetslivet."
   },
   {
-    q: "Vilket begrepp förknippas med Herbert Simons beskrivning av beslutsfattares begränsade rationalitet?",
-    options: [
-      "Instinktiv rationalitet",
-      "Begränsad rationalitet (bounded rationality)",
-      "Kollektiv intuition"
-    ],
-    answer: 1,
-    explain: "Simon använde begreppet begränsad rationalitet för att beskriva hur beslut påverkas av begränsad information och begränsad förmåga att överblicka alla alternativ."
-  },
-  {
-    q: "Vad kännetecknar kontingensteorin inom organisationsteori?",
+    q: "Vad kännetecknar situationsteorin (contingency theory) inom organisationsteori?",
     options: [
       "Det finns en enda organisationsform som passar i alla situationer",
       "En lämplig organisationsstruktur beror på faktorer som omgivning, teknik och storlek",
       "Organisationer strävar alltid mot kaos"
     ],
     answer: 1,
-    explain: "Kontingensteorin utgår från att en lämplig organisationsform beror på organisationens förutsättningar och situation."
+    explain: "Situationsteori utgår från att en lämplig organisationsform beror på organisationens förutsättningar och situation."
+  }
+   {
+    q: "Vad innebär ett systemteoretiskt perspektiv på organisationer?",
+    options: [
+      "Att organisationer är slutna enheter som inte påverkas av omgivningen",
+      "Att organisationer består av delar som samverkar och påverkas av sin omgivning",
+      "Att organisationer alltid fungerar bäst med en stark hierarki"
+    ],
+    answer: 1,
+    explain: "Systemteori ser organisationen som ett system av samverkande delar. Organisationen påverkas också av och utbyter resurser och information med sin omgivning."
+  },
+   {
+    q: "Vad menar Mats Alvesson med funktionell dumhet i organisationer?",
+    options: [
+      "Att medarbetare saknar förmåga att förstå sina arbetsuppgifter",
+      "Att kritiskt tänkande och ifrågasättande begränsas, vilket kan göra arbetet smidigare på kort sikt",
+      "Att organisationer medvetet anställer personer med låg utbildning"
+    ],
+    answer: 1,
+    explain: "Funktionell dumhet innebär bland annat att reflexion och ifrågasättande begränsas. Det kan underlätta samarbete och beslutsfattande på kort sikt, men också leda till problem när beslut eller normer inte granskas."
+  }
+    {
+    q: "Vad menar Quist och Fransson med funktionsegoism?",
+    options: [
+      "Att en funktion prioriterar sina egna mål framför hela organisationens gemensamma mål",
+      "Att organisationens funktioner konkurrerar om att få större budget",
+      "Att medarbetare främst motiveras av personlig utveckling"
+    ],
+    answer: 0,
+    explain: "Funktionsegoism innebär att en del av organisationen sätter sina egna mål före helhetens. Det kan försvåra samverkan och hindra värdeskapande."
   }
 ];
 
