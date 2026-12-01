@@ -6,8 +6,6 @@
 <title>Quiz om organisationsteori</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
-
 * {
   box-sizing: border-box;
 }
@@ -206,17 +204,11 @@ button.wrong {
 <main class="card">
 
   <section id="page0" class="intro">
-    <h1>Organisationsteori</h1>
+    <h1>Vad har ni lärt er än så länge?</h1>
     <p style="text-align:center">
-      Svara på frågorna och se hur många rätt du får!
+      Diskutera er fram till rätt svar.
     </p>
     <button id="startBtn">Fortsätt</button>
-  </section>
-
-  <section id="page1" class="intro hidden">
-    <p>Du kommer att få åtta frågor om organisationsteori.</p>
-    <p>Läs frågorna och svarsalternativen noga.</p>
-    <button id="beginBtn">Börja quizet</button>
   </section>
 
   <section id="quizPage" class="hidden">
@@ -247,7 +239,7 @@ const questions = [
       "Den har funnits sedan antiken"
     ],
     answer: 1,
-    explain: "Organisationsteorin har rötter hos bland andra Weber kring sekelskiftet 1900. Ämnet som akadmisk utvecklades vidare under 1930-, 1940- och 1950-talen."
+    explain: "Organisationsteorin har rötter hos bland andra Weber kring sekelskiftet 1900. Ämnet som akademisk disciplin utvecklades vidare under 1930-, 1940- och 1950-talen."
   },
   {
     q: "Vilken av följande företagsledare räknas som en av organisationsteorins förgrundsgestalter?",
@@ -280,14 +272,14 @@ const questions = [
     explain: "Weber beskrev byråkratin som en organisationsform med bland annat regler, hierarki, skriftlig dokumentation och opersonliga relationer."
   },
   {
-    q: "Vilka studier bidrog till utvecklingen av den så kallade human-relations?",
+    q: "Vilka studier bidrog till utvecklingen av den så kallade human-relationsskolan?",
     options: [
       "Hawthorne-studierna",
       "Stanfordfängelseexperimentet",
       "Framinghamstudien om hjärtsjukdomar"
     ],
     answer: 0,
-    explain: "Hawthorne-studierna, genomförda av Mayo, genomfördes 1924–1932. De bidrog till att rikta uppmärksamheten mot sociala relationer och andra mänskliga faktorer i arbetslivet."
+    explain: "Hawthorne-studierna genomfördes 1924–1932. De bidrog till att rikta uppmärksamheten mot sociala relationer och andra mänskliga faktorer i arbetslivet."
   },
   {
     q: "Vad kännetecknar situationsteorin (contingency theory) inom organisationsteori?",
@@ -298,8 +290,8 @@ const questions = [
     ],
     answer: 1,
     explain: "Situationsteori utgår från att en lämplig organisationsform beror på organisationens förutsättningar och situation."
-  }
-   {
+  },
+  {
     q: "Vad innebär ett systemteoretiskt perspektiv på organisationer?",
     options: [
       "Att organisationer är slutna enheter som inte påverkas av omgivningen",
@@ -309,7 +301,7 @@ const questions = [
     answer: 1,
     explain: "Systemteori ser organisationen som ett system av samverkande delar. Organisationen påverkas också av och utbyter resurser och information med sin omgivning."
   },
-   {
+  {
     q: "Vad menar Mats Alvesson med funktionell dumhet i organisationer?",
     options: [
       "Att medarbetare saknar förmåga att förstå sina arbetsuppgifter",
@@ -318,8 +310,8 @@ const questions = [
     ],
     answer: 1,
     explain: "Funktionell dumhet innebär bland annat att reflexion och ifrågasättande begränsas. Det kan underlätta samarbete och beslutsfattande på kort sikt, men också leda till problem när beslut eller normer inte granskas."
-  }
-    {
+  },
+  {
     q: "Vad menar Quist och Fransson med funktionsegoism?",
     options: [
       "Att en funktion prioriterar sina egna mål framför hela organisationens gemensamma mål",
@@ -335,17 +327,11 @@ let questionIndex = 0;
 let score = 0;
 
 const page0 = document.getElementById("page0");
-const page1 = document.getElementById("page1");
 const quizPage = document.getElementById("quizPage");
 const nextBtn = document.getElementById("nextBtn");
 const restartBtn = document.getElementById("restartBtn");
 
-document.getElementById("startBtn").addEventListener("click", () => {
-  page0.classList.add("hidden");
-  page1.classList.remove("hidden");
-});
-
-document.getElementById("beginBtn").addEventListener("click", startQuiz);
+document.getElementById("startBtn").addEventListener("click", startQuiz);
 nextBtn.addEventListener("click", nextQuestion);
 restartBtn.addEventListener("click", resetQuiz);
 
@@ -353,172 +339,4 @@ function startQuiz() {
   questionIndex = 0;
   score = 0;
   page0.classList.add("hidden");
-  page1.classList.add("hidden");
   quizPage.classList.remove("hidden");
-  showQuestion();
-}
-
-function showQuestion() {
-  const question = questions[questionIndex];
-  const optionsContainer = document.getElementById("options");
-  const feedback = document.getElementById("feedback");
-  const explain = document.getElementById("explain");
-  const letters = ["A", "B", "C"];
-  const optionClasses = ["alt-a", "alt-b", "alt-c"];
-
-  document.getElementById("question").innerHTML = `<h2>${question.q}</h2>`;
-  document.getElementById("progress").textContent =
-    `Fråga ${questionIndex + 1} av ${questions.length} — Poäng: ${score}`;
-  document.getElementById("barFill").style.width =
-    `${(questionIndex / questions.length) * 100}%`;
-
-  optionsContainer.innerHTML = "";
-  feedback.textContent = "";
-  feedback.className = "feedback";
-  explain.textContent = "";
-  explain.scrollTop = 0;
-
-  nextBtn.classList.add("ghosted");
-  nextBtn.classList.remove("hidden");
-  nextBtn.textContent =
-    questionIndex === questions.length - 1 ? "Visa resultat" : "Fortsätt";
-  restartBtn.classList.add("hidden");
-
-  question.options.forEach((option, index) => {
-    const button = document.createElement("button");
-    button.classList.add(optionClasses[index]);
-    button.innerHTML =
-      `<span class="alt-letter">${letters[index]}.</span> ${option}`;
-    button.addEventListener("click", () => answerQuestion(index, button));
-    optionsContainer.appendChild(button);
-  });
-}
-
-function answerQuestion(selectedIndex, selectedButton) {
-  const question = questions[questionIndex];
-  const optionButtons = document.querySelectorAll("#options button");
-  const feedback = document.getElementById("feedback");
-
-  if (optionButtons[0].disabled) return;
-
-  optionButtons.forEach(button => {
-    button.disabled = true;
-  });
-
-  if (selectedIndex === question.answer) {
-    score++;
-    selectedButton.classList.add("correct");
-    feedback.textContent = "✔ Rätt svar!";
-    feedback.classList.add("right");
-    document.getElementById("explain").textContent = question.explain;
-  } else {
-    selectedButton.classList.add("wrong");
-    optionButtons[question.answer].classList.add("correct");
-    feedback.textContent = "✘ Fel svar";
-    feedback.classList.add("wrong");
-    document.getElementById("explain").textContent =
-      `Rätt svar: ${question.options[question.answer]} — ${question.explain}`;
-  }
-
-  document.getElementById("barFill").style.width =
-    `${((questionIndex + 1) / questions.length) * 100}%`;
-  nextBtn.classList.remove("ghosted");
-}
-
-function nextQuestion() {
-  if (nextBtn.classList.contains("ghosted")) return;
-
-  questionIndex++;
-
-  if (questionIndex >= questions.length) {
-    showResults();
-  } else {
-    showQuestion();
-  }
-}
-
-function showResults() {
-  document.getElementById("question").innerHTML =
-    `<h2>Du fick ${score} av ${questions.length} rätt!</h2>`;
-
-  document.getElementById("options").innerHTML = "";
-  document.getElementById("progress").textContent = "";
-  document.getElementById("barFill").style.width = "100%";
-  document.getElementById("feedback").textContent = "";
-
-  const explain = document.getElementById("explain");
-  explain.className = "explain result";
-
-  if (score === questions.length) {
-    explain.textContent = "Utmärkt resultat!";
-  } else if (score >= 6) {
-    explain.textContent = "Riktigt bra jobbat!";
-  } else if (score >= 4) {
-    explain.textContent = "Bra jobbat — du har koll på mycket!";
-  } else {
-    explain.textContent = "Fortsätt öva, så sitter det snart!";
-  }
-
-  nextBtn.classList.add("hidden");
-  restartBtn.classList.remove("hidden");
-}
-
-function resetQuiz() {
-  questionIndex = 0;
-  score = 0;
-
-  quizPage.classList.add("hidden");
-  page1.classList.add("hidden");
-  page0.classList.remove("hidden");
-
-  nextBtn.classList.remove("hidden");
-  nextBtn.classList.add("ghosted");
-  restartBtn.classList.add("hidden");
-  document.getElementById("explain").className = "explain";
-}
-
-// Tangentbord: Enter eller mellanslag aktiverar knappar.
-// A, B och C väljer motsvarande svarsalternativ.
-document.addEventListener("keydown", event => {
-  const key = event.key.toLowerCase();
-
-  if (key === "enter" || key === " ") {
-    const activePage = [page0, page1, quizPage]
-      .find(page => !page.classList.contains("hidden"));
-
-    if (!activePage) return;
-
-    if (!quizPage.classList.contains("hidden")) {
-      if (!nextBtn.classList.contains("hidden") &&
-          !nextBtn.classList.contains("ghosted")) {
-        event.preventDefault();
-        nextBtn.click();
-      } else if (!restartBtn.classList.contains("hidden")) {
-        event.preventDefault();
-        restartBtn.click();
-      }
-    } else {
-      const button = activePage.querySelector("button");
-      if (button) {
-        event.preventDefault();
-        button.click();
-      }
-    }
-
-    return;
-  }
-
-  if (!quizPage.classList.contains("hidden")) {
-    const answerIndex = { a: 0, b: 1, c: 2 }[key];
-
-    if (answerIndex !== undefined) {
-      const buttons = document.querySelectorAll("#options button");
-      if (buttons[answerIndex] && !buttons[answerIndex].disabled) {
-        buttons[answerIndex].click();
-      }
-    }
-  }
-});
-</script>
-</body>
-</html>
