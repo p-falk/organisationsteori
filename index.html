@@ -88,6 +88,17 @@ button.wrong {
   color: #ece5d3;
 }
 
+.timer {
+  margin-bottom: .75rem;
+  text-align: right;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.timer.warning {
+  color: #8c3a32;
+}
+
 .progress-bar {
   height: 12px;
   margin: 1.25rem 0 .5rem;
@@ -206,12 +217,13 @@ button.wrong {
   <section id="page0" class="intro">
     <h1>Vad har ni lärt er än så länge?</h1>
     <p style="text-align:center">
-      Diskutera er fram till rätt svar. Ni har 10 minuter på er att svara på tio frågor. 
+      Diskutera er fram till rätt svar. Ni har 10 minuter på er att svara på tio frågor.
     </p>
     <button id="startBtn">Fortsätt</button>
   </section>
 
   <section id="quizPage" class="hidden">
+    <div id="timer" class="timer">Tid kvar: 10:00</div>
     <div id="question"></div>
     <div id="options"></div>
 
@@ -320,50 +332,233 @@ const questions = [
     ],
     answer: 0,
     explain: "Funktionsegoism innebär att en del av organisationen sätter sina egna mål före helhetens. Det kan försvåra samverkan och hindra värdeskapande."
-  }
-    {
-    q: "Vem av Freddy och Petter har turnérat i England med ett power-metalband?",
+  },
+  {
+    q: "Vem av Freddy och Petter har turnerat i England med ett power-metalband?",
     options: [
       "Petter",
       "Freddy",
       "Ingen av dem"
     ],
     answer: 1,
-    explain: "Freddy är f.d basit i ett metalband."
+    explain: "Freddy är före detta basist i ett metalband."
   }
 ];
 
 let questionIndex = 0;
 let score = 0;
+let timeLeft = 10 * 60;
+let timerInterval = null;
 
 const page0 = document.getElementById("page0");
 const quizPage = document.getElementById("quizPage");
 const nextBtn = document.getElementById("nextBtn");
 const restartBtn = document.getElementById("restartBtn");
+const timerDisplay = document.getElementById("timer");
 
 document.getElementById("startBtn").addEventListener("click", startQuiz);
 nextBtn.addEventListener("click", nextQuestion);
 restartBtn.addEventListener("click", resetQuiz);
 
+function updateTimer() {
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = timeLeft % 60;
+
+  timerDisplay.textContent =
+    `Tid kvar: ${minutes}:${String(seconds).padStart(2, "0")}`;
+  timerDisplay.classList.toggle("warning", timeLeft <= 60);
+}
+
 function startQuiz() {
   questionIndex = 0;
   score = 0;
   timeLeft = 10 * 60;
- 
+
   clearInterval(timerInterval);
   updateTimer();
- 
+
   page0.classList.add("hidden");
   quizPage.classList.remove("hidden");
   showQuestion();
- 
+
   timerInterval = setInterval(() => {
     timeLeft--;
     updateTimer();
- 
+
     if (timeLeft <= 0) {
       clearInterval(timerInterval);
       showResults(true);
     }
   }, 1000);
 }
+
+function showQuestion() {
+  const question = questions[questionIndex];
+  const optionsContainer = document.getElementById("options");
+  const feedback = document.getElementById("feedback");
+  const explain = document.getElementById("explain");
+  const letters = ["A", "B", "C"];
+  const optionClasses = ["alt-a", "alt-b", "alt-c"];
+
+  document.getElementById("question").innerHTML = `<h2>${question.q}</h2>`;
+  document.getElementById("progress").textContent =
+    `Fråga ${questionIndex + 1} av ${questions.length} — Poäng: ${score}`;
+  document.getElementById("barFill").style.width =
+    `${(questionIndex / questions.length) * 100}%`;
+
+  optionsContainer.innerHTML = "";
+  feedback.textContent = "";
+  feedback.className = "feedback";
+  explain.textContent = "";
+  explain.className = "explain";
+  explain.scrollTop = 0;
+
+  nextBtn.classList.add("ghosted");
+  nextBtn.classList.remove("hidden");
+  nextBtn.textContent =
+    questionIndex === questions.length - 1 ? "Visa resultat" : "Fortsätt";
+  restartBtn.classList.add("hidden");
+
+  question.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.classList.add(optionClasses[index]);
+    button.innerHTML =
+      `<span class="alt-letter">${letters[index]}.</span> ${option}`;
+    button.addEventListener("click", () => answerQuestion(index, button));
+    optionsContainer.appendChild(button);
+  });
+}
+
+function answerQuestion(selectedIndex, selectedButton) {
+  const question = questions[questionIndex];
+  const optionButtons = document.querySelectorAll("#options button");
+  const feedback = document.getElementById("feedback");
+
+  if (optionButtons.length === 0 || optionButtons[0].disabled) return;
+
+  optionButtons.forEach(button => {
+    button.disabled = true;
+  });
+
+  if (selectedIndex === question.answer) {
+    score++;
+    selectedButton.classList.add("correct");
+    feedback.textContent = "✔ Rätt svar!";
+    feedback.classList.add("right");
+    document.getElementById("explain").textContent = question.explain;
+  } else {
+    selectedButton.classList.add("wrong");
+    optionButtons[question.answer].classList.add("correct");
+    feedback.textContent = "✘ Fel svar";
+    feedback.classList.add("wrong");
+    document.getElementById("explain").textContent =
+      `Rätt svar: ${question.options[question.answer]} — ${question.explain}`;
+  }
+
+  document.getElementById("barFill").style.width =
+    `${((questionIndex + 1) / questions.length) * 100}%`;
+  nextBtn.classList.remove("ghosted");
+}
+
+function nextQuestion() {
+  if (nextBtn.classList.contains("ghosted")) return;
+
+  questionIndex++;
+
+  if (questionIndex >= questions.length) {
+    showResults();
+  } else {
+    showQuestion();
+  }
+}
+
+function showResults(timeUp = false) {
+  clearInterval(timerInterval);
+
+  const heading = timeUp
+    ? `Tiden är slut! Du fick ${score} av ${questions.length} rätt.`
+    : `Du fick ${score} av ${questions.length} rätt!`;
+
+  document.getElementById("question").innerHTML = `<h2>${heading}</h2>`;
+  document.getElementById("options").innerHTML = "";
+  document.getElementById("progress").textContent = "";
+  document.getElementById("barFill").style.width = "100%";
+  document.getElementById("feedback").textContent = "";
+
+  const explain = document.getElementById("explain");
+  explain.className = "explain result";
+
+  if (score === questions.length) {
+    explain.textContent = "Utmärkt resultat!";
+  } else if (score >= 7) {
+    explain.textContent = "Riktigt bra jobbat!";
+  } else if (score >= 5) {
+    explain.textContent = "Bra jobbat — du har koll på mycket!";
+  } else {
+    explain.textContent = "Fortsätt öva, så sitter det snart!";
+  }
+
+  nextBtn.classList.add("hidden");
+  restartBtn.classList.remove("hidden");
+}
+
+function resetQuiz() {
+  clearInterval(timerInterval);
+
+  questionIndex = 0;
+  score = 0;
+  timeLeft = 10 * 60;
+  updateTimer();
+
+  quizPage.classList.add("hidden");
+  page0.classList.remove("hidden");
+
+  nextBtn.classList.remove("hidden");
+  nextBtn.classList.add("ghosted");
+  restartBtn.classList.add("hidden");
+  document.getElementById("explain").className = "explain";
+}
+
+document.addEventListener("keydown", event => {
+  const key = event.key.toLowerCase();
+
+  if (key === "enter" || key === " ") {
+    const activePage = [page0, quizPage]
+      .find(page => !page.classList.contains("hidden"));
+
+    if (!activePage) return;
+
+    if (!quizPage.classList.contains("hidden")) {
+      if (!nextBtn.classList.contains("hidden") &&
+          !nextBtn.classList.contains("ghosted")) {
+        event.preventDefault();
+        nextBtn.click();
+      } else if (!restartBtn.classList.contains("hidden")) {
+        event.preventDefault();
+        restartBtn.click();
+      }
+    } else {
+      const button = activePage.querySelector("button");
+      if (button) {
+        event.preventDefault();
+        button.click();
+      }
+    }
+
+    return;
+  }
+
+  if (!quizPage.classList.contains("hidden")) {
+    const answerIndex = { a: 0, b: 1, c: 2 }[key];
+
+    if (answerIndex !== undefined) {
+      const buttons = document.querySelectorAll("#options button");
+      if (buttons[answerIndex] && !buttons[answerIndex].disabled) {
+        buttons[answerIndex].click();
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
